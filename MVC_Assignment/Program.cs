@@ -1,9 +1,13 @@
+using MVC_Assignment.CustomMiddlewares;
+
 namespace MVC_Assignment
 {
     public class Program
     {
         public static void Main(string[] args)
         {
+
+            //Configure services
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
@@ -11,6 +15,25 @@ namespace MVC_Assignment
 
             var app = builder.Build();
 
+            //app.UseMiddleware(typeof(RequestTiming));
+            app.UseMiddleware<RequestTiming>();
+
+
+            //app.Use(
+
+            //   async (context, next) =>
+            //    {
+            //        Console.WriteLine("Request received");
+            //        await next.Invoke();
+            //        Console.WriteLine("Response sent");
+            //    }               
+            //    );
+
+
+
+
+
+            //Configure 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
@@ -25,6 +48,7 @@ namespace MVC_Assignment
             app.UseAuthorization();
 
             app.MapStaticAssets();
+
             app.MapControllerRoute(
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
