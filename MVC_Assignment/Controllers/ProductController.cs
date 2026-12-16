@@ -3,6 +3,7 @@ using MVC_Assignment.Models;
 
 namespace MVC_Assignment.Controllers
 {
+    // [Route("Shop")]   //Convention routing can't be used with this controller
     public class ProductController : Controller
     {
         [HttpGet]
@@ -42,16 +43,20 @@ namespace MVC_Assignment.Controllers
         //    return 100;
         //}
 
-        //public JsonResult GetProducts()
-        //{
-        //    var products = new List<Product>()
-        //    {
-        //        new Product(){Id=1, Name="Pen"},
-        //        new Product(){Id=2, Name="Pencil"},
-        //        new Product(){Id=3, Name="Eraser"}
-        //    };
-        //    return Json(products);
-        //}
+
+
+
+        [HttpGet("GetProducts")]  //BaseUrl/GetProducts
+        public JsonResult GetProducts()
+        {
+            var products = new List<Product>()
+            {
+                new Product(){Id=1, Name="Pen"},
+                new Product(){Id=2, Name="Pencil"},
+                new Product(){Id=3, Name="Eraser"}
+            };
+            return Json(products);
+        }
 
 
         //public BadRequestResult GetProductById(int id)
@@ -60,6 +65,7 @@ namespace MVC_Assignment.Controllers
         //}
 
 
+        [HttpGet("GetProductById/{id:int?}")]  //BaseUrl/GetProductById/id
         public IActionResult GetProductById(int id)
         {
             if (id < 0)
@@ -80,16 +86,47 @@ namespace MVC_Assignment.Controllers
             }
         }
 
+
+
+        [HttpGet("Redirect")]  //BaseUrl/Redirect
+
         public IActionResult RedirectToLink()
         {
             return Redirect("https://woocommerce.github.io");
         }
 
+
+        [HttpGet("Downloadfiles")]
         public IActionResult DownloadFile()
         {
             var file = System.IO.File.ReadAllBytes("wwwroot/PDF/project.pdf");
             return File(file, "application/pdf", "ProjectDS.pdf");
         }
+
+
+        //BaseURL/Product/GetProductByCode/11 
+        public IActionResult GetProductByCode(int code) //0
+        {
+            return Json(new Product() { Code = "CF001", Name = "Iphone" });
+        }
+
+
+        //[HttpGet("Search/{Code:int}/{name}")]  
+        //public IActionResult Search(SearchModel searchmodel) 
+        //{
+        //    return Json(new Product() {Id=1, Code = "IP001", Name = "Iphone" });
+        //}
+
+
+        public IActionResult Search ([FromQuery]int id, string name )
+        {
+            return Json(new { Id = id, Code = "IP001", Name = "Iphone" });
+        }
+
+       
+
+
+
 
     }
 }

@@ -11,17 +11,17 @@ namespace MVC_Assignment.CustomMiddlewares
 
         }
 
-        public async Task InvokeAsync(HttpContext context)
-        {
-            var stopwatch = Stopwatch.StartNew();
-            await context.Response.WriteAsync("StopWatch started");
+        //public async Task InvokeAsync(HttpContext context)
+        //{
+        //    var stopwatch = Stopwatch.StartNew();
+        //    await context.Response.WriteAsync("StopWatch started");
 
-            await _next.Invoke(context);
+        //    await _next.Invoke(context);
 
-            stopwatch.Stop();
-            Console.WriteLine("Taken Time" + stopwatch.ElapsedMilliseconds + " ms");
+        //    stopwatch.Stop();
+        //    Console.WriteLine("Taken Time" + stopwatch.ElapsedMilliseconds + " ms");
 
-        }
+        //}
 
     }
 }

@@ -16,7 +16,7 @@ namespace MVC_Assignment
             var app = builder.Build();
 
             //app.UseMiddleware(typeof(RequestTiming));
-            app.UseMiddleware<RequestTiming>();
+           // app.UseMiddleware<RequestTiming>();
 
 
             //app.Use(
@@ -53,6 +53,16 @@ namespace MVC_Assignment
                 name: "default",
                 pattern: "{controller=Home}/{action=Index}/{id?}")
                 .WithStaticAssets();
+
+
+            //app.MapControllerRoute(
+            //    name: "default",
+            //    pattern: "Shop/{id?}",
+            //    defaults: new { controller = "Product", action = "RedirectToLink" }
+            //    );
+             
+
+
 
             app.Run();
         }
